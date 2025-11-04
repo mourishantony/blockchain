@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockchain Notes App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Blockchain Notes</h1>
+    <p class="subtitle">Create secure notes tracked on a blockchain</p>
+    
+    <form action="/add" method="post" class="note-form">
+      <input type="text" name="title" placeholder="Note Title" required>
+      <textarea name="content" placeholder="Write your note..." rows="4" required></textarea>
+      <button type="submit">Add Note</button>
+    </form>
+
+    <a class="link" href="/blockchain">🔗 View Blockchain</a>
+
+    <div class="notes-container">
+      {% if notes %}
+        {% for note in notes %}
+          <div class="note-card">
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.content }}</p>
+            <small>📅 {{ note.created_at }}</small>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <p>📝 No notes yet! Create your first note above.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

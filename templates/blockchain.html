@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockchain Viewer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>🔗 Blockchain Blocks</h1>
+    <p class="subtitle">Immutable record of all note creations</p>
+    
+    <a class="link" href="/">← Back to Notes</a>
+
+    <div class="chain-container">
+      {% for block in chain %}
+        <div class="block-card">
+          <div class="block-header">
+            <h2>Block #{{ block.index }}</h2>
+            {% if block.index == 0 %}
+              <span class="badge genesis">Genesis</span>
+            {% else %}
+              <span class="badge">Valid</span>
+            {% endif %}
+          </div>
+          
+          <div class="block-content">
+            <div class="block-field">
+              <strong>📊 Data:</strong>
+              <code>{{ block.data }}</code>
+            </div>
+            
+            <div class="block-field">
+              <strong>🔐 Hash:</strong>
+              <code class="hash">{{ block.hash }}</code>
+            </div>
+            
+            <div class="block-field">
+              <strong>🔗 Previous Hash:</strong>
+              <code class="hash">{{ block.previous_hash }}</code>
+            </div>
+            
+            <div class="block-field">
+              <strong>⏰ Timestamp:</strong>
+              <span>{{ block.timestamp }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
